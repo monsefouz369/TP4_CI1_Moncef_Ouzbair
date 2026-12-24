@@ -1,0 +1,12 @@
+*.exe
+*.o
+*.d
+*.obj
+*.pdb
+*.log
+/gestion_parc
+/build/
+.vscode/ipch/
+.vscode/*.db*
+.DS_Store
+Thumbs.db
