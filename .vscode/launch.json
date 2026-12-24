@@ -1,0 +1,39 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Déboguer le menu",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/gestion_parc",
+            "windows": {
+                "program": "${workspaceFolder}/gestion_parc.exe",
+                "miDebuggerPath": "C:/mingw64/bin/gdb.exe"
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "Compiler le parc"
+        },
+        {
+            "name": "Déboguer les tests",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/gestion_parc",
+            "windows": {
+                "program": "${workspaceFolder}/gestion_parc.exe",
+                "miDebuggerPath": "C:/mingw64/bin/gdb.exe"
+            },
+            "args": [
+                "--test"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "Compiler le parc"
+        }
+    ]
+}

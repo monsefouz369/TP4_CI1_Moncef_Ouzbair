@@ -1,0 +1,70 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compiler le parc",
+            "type": "process",
+            "command": "mingw32-make",
+            "args": [
+                "-j3",
+                "all"
+            ],
+            "linux": {
+                "command": "make"
+            },
+            "osx": {
+                "command": "make"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Lancer le menu",
+            "type": "process",
+            "command": "${workspaceFolder}/gestion_parc",
+            "windows": {
+                "command": "${workspaceFolder}/gestion_parc.exe"
+            },
+            "args": [],
+            "dependsOn": "Compiler le parc",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "focus": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Exécuter les tests",
+            "type": "process",
+            "command": "${workspaceFolder}/gestion_parc",
+            "windows": {
+                "command": "${workspaceFolder}/gestion_parc.exe"
+            },
+            "args": [
+                "--test"
+            ],
+            "dependsOn": "Compiler le parc",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "focus": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
