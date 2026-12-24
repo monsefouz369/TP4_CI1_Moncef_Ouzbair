@@ -1,0 +1,111 @@
+[OK] Six équipements enregistrés
+[OK] Recherche par ID et valeurs par défaut
+[OK] Doublon de série DELL-001 refusé
+[OK] Copie refusée détruite
+[OK] Recherche par série
+[OK] Recherches sans résultat
+[OK] Affectation du poste 1
+[OK] Serveur 3 en maintenance
+[OK] Tarif ID 1 = 725 DH
+[OK] Tarif ID 2 = 450 DH
+[OK] Tarif ID 3 = 6740 DH
+[OK] Tarif ID 4 = 3000 DH
+[OK] Tarif ID 5 = 1780 DH
+[OK] Tarif ID 6 = 280 DH
+[OK] Total avant réforme
+[OK] Réseau 5 réformé, coût nul
+
+=== Inventaire complet ===
+[ID #1] Poste de travail | SN DELL-001 | Dell Latitude 5540 (2024)
+  En service | Achat 14000.00 DH | Maintenance/an 725.00 DH
+  OS Ubuntu 24.04 LTS | RAM 64 Go | Utilisateur Yasmine El Idrissi
+[ID #2] Poste de travail | SN LEN-002 | Lenovo ThinkPad E14 (2025)
+  En service | Achat 9000.00 DH | Maintenance/an 450.00 DH
+  OS Windows 11 Pro | RAM 32 Go | Utilisateur Sara Amrani
+[ID #3] Serveur | SN HPE-104 | HPE ProLiant DL380 (2023)
+  En maintenance | Achat 65000.00 DH | Maintenance/an 6740.00 DH
+  CPU 32 cœurs | Stockage 8 To | Virtualisé Oui
+[ID #4] Serveur | SN DELL-305 | Dell PowerEdge R350 (2022)
+  En service | Achat 30000.00 DH | Maintenance/an 3000.00 DH
+  CPU 8 cœurs | Stockage 4 To | Virtualisé Non
+[ID #5] Equipement reseau | SN CSCO-09 | Cisco Catalyst 9300 (2022)
+  Hors service | Achat 22000.00 DH | Maintenance/an 0.00 DH
+  Ports 48 | Débit 10 Gbps | IP 192.168.10.1
+[ID #6] Equipement reseau | SN ARU-024 | Aruba Instant On 1930 (2025)
+  En service | Achat 4000.00 DH | Maintenance/an 280.00 DH
+  Ports 24 | Débit 1 Gbps | IP 192.168.10.2
+
+=== Filtre | En service ===
+[ID #1] Poste de travail | SN DELL-001 | Dell Latitude 5540 (2024)
+  En service | Achat 14000.00 DH | Maintenance/an 725.00 DH
+  OS Ubuntu 24.04 LTS | RAM 64 Go | Utilisateur Yasmine El Idrissi
+[ID #2] Poste de travail | SN LEN-002 | Lenovo ThinkPad E14 (2025)
+  En service | Achat 9000.00 DH | Maintenance/an 450.00 DH
+  OS Windows 11 Pro | RAM 32 Go | Utilisateur Sara Amrani
+[ID #4] Serveur | SN DELL-305 | Dell PowerEdge R350 (2022)
+  En service | Achat 30000.00 DH | Maintenance/an 3000.00 DH
+  CPU 8 cœurs | Stockage 4 To | Virtualisé Non
+[ID #6] Equipement reseau | SN ARU-024 | Aruba Instant On 1930 (2025)
+  En service | Achat 4000.00 DH | Maintenance/an 280.00 DH
+  Ports 24 | Débit 1 Gbps | IP 192.168.10.2
+
+=== Avant suppression ===
+Acquisition totale      144000.00 DH
+Maintenance annuelle    11195.00 DH
+Équipements en mémoire  6
+[OK] Totaux après réforme
+[OK] Suppression du poste 2
+[OK] Aucune trace du poste supprimé
+
+=== Après suppression ===
+Acquisition totale      135000.00 DH
+Maintenance annuelle    10745.00 DH
+Équipements en mémoire  5
+[OK] Statistiques actualisées
+
+=== Cycle de vie ===
+Avant le bloc : 0
+[OK] Destruction du parc
+Dans le bloc : 3
+[ID #8] Poste de travail | SN P1 | Dell OptiPlex (2021)
+  En maintenance | Achat 1000.00 DH | Maintenance/an 75.00 DH
+  OS Linux | RAM 33 Go | Utilisateur Non affecte
+[ID #9] Poste de travail | SN P1 | Dell OptiPlex (2021)
+  En maintenance | Achat 1000.00 DH | Maintenance/an 75.00 DH
+  OS Linux | RAM 33 Go | Utilisateur Non affecte
+[ID #10] Serveur | SN S1 | Dell R550 (2024)
+  En service | Achat 1000.00 DH | Maintenance/an 100.00 DH
+  CPU 16 cœurs | Stockage 1 To | Virtualisé Oui
+[OK] Copie indépendante avec nouvel ID
+[OK] Seuils de 16 cœurs et 33 Go
+[OK] Retour en service de la copie seule
+[OK] Poste et serveur réformés sans frais
+[OK] Réforme définitive, état refusé : En service
+[OK] Réforme définitive, état refusé : En maintenance
+[OK] Réforme définitive, état refusé : Hors service
+Après le bloc : 0
+[OK] Compteur revenu à zéro
+
+=== Contrôles de validité ===
+[OK] Pointeur vide
+[OK] Parc vide
+[OK] Série vide
+[OK] Prix nul
+[OK] Prix négatif
+[OK] Année avant 1990
+[OK] Marque vide
+[OK] Modèle vide
+[OK] Utilisateur vide
+[OK] Données préservées après refus
+[OK] Mises à jour valides
+[OK] RAM nulle
+[OK] OS vide
+[OK] CPU nul
+[OK] Stockage nul
+[OK] Ports nuls
+[OK] Débit nul
+[OK] IPv4 incorrecte
+[OK] Compteur après échecs de construction
+[OK] Aucun équipement restant
+
+Résultat : 49 contrôles réussis.

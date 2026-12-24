@@ -1,0 +1,54 @@
+TP 4   |   Gestion d’un parc informatique   |   Moncef Ouzbair, CI 1
+
+1.1  Du C modulaire à la conception objet
+
+a) Dans equipement.h, une struct contient les champs communs, un enum Type
+   et une union des trois fiches spécialisées. Le programmeur doit consulter
+   le discriminant avant de lire la bonne variante. Une discordance expose
+   à des valeurs incohérentes, voire à un accès invalide via un pointeur.
+   Des structures distinctes évitent cette union mais compliquent le stockage
+   commun. Les chaînes allouées exigent des conventions de copie et de libération.
+
+b) Dans equipement.c, cout(const Equipement *e) commence par renvoyer 0
+   si le matériel est réformé. Un switch sur le type sélectionne ensuite
+   le taux et la majoration. Un onduleur impose une nouvelle variante et
+   une branche dans chaque traitement concerné (coût, saisie, affichage).
+   En C++, une classe dérivée définit localement son comportement.
+
+c) Une structure publique permet l’écriture directe de l’état. En C, un
+   type opaque et une API dédiée peuvent l’interdire. En C++, le champ
+   privé oblige les clients à passer par changerEtat. Après la réforme,
+   toute demande est rejetée. L’affectation d’un objet entier est interdite.
+
+1.2  Responsabilités et services
+
+Equipement (abstraite)
+   Identité (id, numeroSerie), marque, modele, anneeAcquisition, prixAchat,
+   etat. Compteurs partagés prochainId et nbEquipementsActifs. Construction,
+   copie avec nouvel ID, destruction virtuelle, accesseurs, prix et état
+   contrôlés, fiche commune, contrat de catégorie et de maintenance.
+PosteTravail
+   os, ramGo, utilisateur. Affectation par affecterUtilisateur.
+Serveur
+   nbCoeurs, stockageTo, estVirtualise. Description des ressources de calcul.
+EquipementReseau
+   nbPorts, debitGbps, adresseIP. Validation de l’adresse de gestion IPv4.
+   Les trois spécialisations redéfinissent afficherInfos, getCategorie et
+   calculerCoutMaintenance.
+ParcInformatique
+   Collection equipements. Propriété exclusive via vector de unique_ptr.
+   Ajout avec série unique, recherche par ID ou série, suppression par ID,
+   inventaire, filtre par état, sommes des achats et des coûts annuels.
+
+1.3  Relations (voir aussi diagramme_classes.puml)
+
+   ParcInformatique "0..1" *----- "0..*" Equipement
+                                            ^
+                          +-----------------+-----------------+
+                          |                 |                 |
+                     PosteTravail        Serveur      EquipementReseau
+
+Le losange plein marque la composition. Un objet peut exister avant son
+transfert au parc. Une fois enregistré, il disparaît à la suppression
+ou à la destruction du parc. Les recherches offrent un accès emprunté.
+Les trois flèches vers Equipement indiquent un héritage public.

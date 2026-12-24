@@ -1,0 +1,85 @@
+@startuml
+title Gestion d’un parc informatique
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F2F8FA
+  BorderColor #154565
+  HeaderBackgroundColor #D3ECEB
+  ArrowColor #154565
+}
+skinparam linetype ortho
+hide circle
+enum EtatEquipement {
+  EN_SERVICE
+  EN_MAINTENANCE
+  HORS_SERVICE
+}
+abstract class Equipement {
+  - id : const int
+  - numeroSerie : const string
+  - marque : string
+  - modele : string
+  - anneeAcquisition : int
+  - prixAchat : double
+  - etat : EtatEquipement
+  {static} - prochainId : int
+  {static} - nbEquipementsActifs : int
+  --
+  # Equipement(...)
+  # Equipement(const Equipement&)
+  + ~Equipement()
+  {static} + getNbEquipementsActifs() : int
+  + changerEtat(EtatEquipement)
+  + setPrixAchat(double)
+  + afficherInfos() const
+  {abstract} + calculerCoutMaintenance() const : double
+  {abstract} + getCategorie() const : string
+}
+class ParcInformatique {
+  - equipements : vector<unique_ptr<Equipement>>
+  --
+  + ajouterEquipement(unique_ptr<Equipement>) : bool
+  + rechercherParId(int) const : Equipement*
+  + rechercherParNumeroSerie(const string&) const : Equipement*
+  + supprimerEquipement(int) : bool
+  + afficherInventaire() const
+  + afficherParEtat(EtatEquipement) const
+  + calculerCoutTotalAcquisition() const : double
+  + calculerCoutTotalMaintenance() const : double
+}
+class PosteTravail {
+  - os : string
+  - ramGo : int
+  - utilisateur : string
+  --
+  + affecterUtilisateur(const string&)
+  + afficherInfos() const
+  + getCategorie() const : string
+  + calculerCoutMaintenance() const : double
+}
+class Serveur {
+  - nbCoeurs : int
+  - stockageTo : double
+  - estVirtualise : bool
+  --
+  + afficherInfos() const
+  + getCategorie() const : string
+  + calculerCoutMaintenance() const : double
+}
+class EquipementReseau {
+  - nbPorts : int
+  - debitGbps : double
+  - adresseIP : string
+  --
+  + afficherInfos() const
+  + getCategorie() const : string
+  + calculerCoutMaintenance() const : double
+}
+ParcInformatique "0..1" *-down- "0..*" Equipement
+Equipement .right.> EtatEquipement
+Equipement <|-- PosteTravail
+Equipement <|-- Serveur
+Equipement <|-- EquipementReseau
+@enduml
